@@ -26,8 +26,7 @@ export default function Navbar({ menu }: { menu: MenuItem[] }) {
     return (
         <nav className="fixed w-full z-50 backdrop-blur-md shadow-lg border-b border-white/10 overflow-visible">
             {/* Cleaner background for navbar */}
-            <div className="absolute inset-0 bg-virtus-blue/95"></div>
-            <div className="absolute inset-0 bg-gradient-to-r from-virtus-blue/20 to-transparent"></div>
+            <div className="absolute inset-0 bg-gradient-to-r from-virtus-blue via-virtus-blue to-virtus-yellow"></div>
 
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
                 <div className="flex justify-between items-center h-20">
@@ -54,7 +53,7 @@ export default function Navbar({ menu }: { menu: MenuItem[] }) {
                             <div key={item.label} className="relative group">
                                 {item.children ? (
                                     <button
-                                        className={`flex items-center gap-1 text-[13px] xl:text-sm font-display font-medium transition-colors uppercase tracking-wider py-4 ${pathname.startsWith(item.href) && item.href !== "/" ? "text-virtus-yellow font-bold" : "text-white/90 hover:text-virtus-yellow"
+                                        className={`flex items-center gap-1 text-[13px] xl:text-sm font-display font-bold transition-colors uppercase tracking-wider py-4 ${pathname.startsWith(item.href) && item.href !== "/" ? "text-white" : "text-white/90 hover:text-white"
                                             }`}
                                     >
                                         {item.label}
@@ -63,11 +62,11 @@ export default function Navbar({ menu }: { menu: MenuItem[] }) {
                                 ) : (
                                     <Link
                                         href={item.href}
-                                        className={`flex items-center text-[13px] xl:text-sm font-display font-medium transition-colors uppercase tracking-wider py-4 relative group-hover:text-virtus-yellow ${pathname === item.href ? "text-virtus-yellow font-bold" : "text-white/90"
+                                        className={`flex items-center text-[13px] xl:text-sm font-display font-bold transition-colors uppercase tracking-wider py-4 relative group-hover:text-white ${pathname === item.href ? "text-white" : "text-white/90"
                                             }`}
                                     >
                                         {item.label}
-                                        <span className={`absolute bottom-3 left-0 w-0 h-0.5 bg-virtus-yellow transition-all group-hover:w-full ${pathname === item.href ? "w-full" : ""}`}></span>
+                                        <span className={`absolute bottom-3 left-0 w-0 h-0.5 bg-white transition-all group-hover:w-full ${pathname === item.href ? "w-full" : ""}`}></span>
                                     </Link>
                                 )}
 
