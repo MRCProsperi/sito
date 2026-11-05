@@ -9,6 +9,8 @@ const SEASON = "2026/27";
 const CALENDARS = [
     { file: "dr1", title: "DR1", subtitle: `Stagione ${SEASON}`, out: "calendario-dr1-2026-27.pdf" },
     { file: "under-17", title: "UNDER 17", subtitle: `Under 17 Gold · Fase di qualificazione · Stagione ${SEASON}`, out: "calendario-under-17-2026-27.pdf" },
+    { file: "under-14", title: "UNDER 14", subtitle: `Under 14 Regionale · Girone E · Fase di qualificazione · Stagione ${SEASON}`, out: "calendario-under-14-2026-27.pdf" },
+    { file: "under-15", title: "UNDER 15", subtitle: `Under 15 Regionale · Girone D · Fase di qualificazione · Stagione ${SEASON}`, out: "calendario-under-15-2026-27.pdf" },
 ];
 
 const BLUE = rgb(0x1f / 255, 0x32 / 255, 0x5a / 255);
