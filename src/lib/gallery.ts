@@ -2,9 +2,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 export interface GalleryPhoto { thumb: string; large: string; }
-export interface GalleryAlbum { season: string; slug: string; title: string; photos: GalleryPhoto[]; }
+export interface GalleryAlbum { added: number; season: string; slug: string; title: string; photos: GalleryPhoto[]; }
 
-interface ManifestAlbum { season: string; slug: string; title: string; photos: string[]; }
+interface ManifestAlbum { season: string; slug: string; title: string; added?: number; photos: string[]; }
 
 // Albums come from public/galleria/manifest.json, written by scripts/make-gallery.mjs before each build.
 export function getGalleryAlbums(): GalleryAlbum[] {
@@ -15,13 +15,14 @@ export function getGalleryAlbums(): GalleryAlbum[] {
         season: a.season,
         slug: a.slug,
         title: a.title,
+        added: a.added ?? 0,
         photos: a.photos.map((base) => ({
             thumb: `/galleria/${a.season}/${a.slug}/${base}-t.jpg`,
             large: `/galleria/${a.season}/${a.slug}/${base}-l.jpg`,
         })),
     }));
-    // newest season first, albums by name
-    return albums.sort((a, b) => b.season.localeCompare(a.season) || a.title.localeCompare(b.title));
+    // newest season first, then most recently uploaded album first
+    return albums.sort((a, b) => b.season.localeCompare(a.season) || b.added - a.added || a.title.localeCompare(b.title));
 }
 
 export function getGalleryAlbum(season: string, slug: string): GalleryAlbum | null {

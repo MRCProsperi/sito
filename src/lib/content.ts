@@ -53,6 +53,13 @@ export function getAllPages() {
 // NEW MIGRATED METHODS FOR STANDINGS AND MATCHES
 // ----------------------------------------------------------------------------
 
+// Display order of the teams on the site: DR1, U17, U15, U14, then the rest
+export const TEAM_ORDER = ['dr1', 'under-17', 'under-15', 'under-14'];
+export const teamRank = (slug?: string) => {
+    const i = TEAM_ORDER.indexOf(String(slug));
+    return i === -1 ? TEAM_ORDER.length : i;
+};
+
 export function getAllStandings() {
     const dir = path.join(contentDirectory, 'standings');
     if (!fs.existsSync(dir)) return [];
@@ -71,7 +78,8 @@ export function getAllStandings() {
             team_slug: data.team_slug,
             data: data.table || [] // Map 'table' from YAML to 'data' prop expected by widget
         };
-    }).filter((item): item is NonNullable<typeof item> => item !== null && item.data.length > 0);
+    }).filter((item): item is NonNullable<typeof item> => item !== null && item.data.length > 0)
+      .sort((a, b) => teamRank(a.team_slug) - teamRank(b.team_slug));
 }
 
 export interface MatchEvent {

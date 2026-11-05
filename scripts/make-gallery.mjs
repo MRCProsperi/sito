@@ -11,6 +11,7 @@ import sharp from "sharp";
 import matter from "gray-matter";
 import fs from "node:fs";
 import path from "node:path";
+import { execFileSync } from "node:child_process";
 
 const FOLDER_SRC = "content/gallery";
 const ALBUMS_SRC = "content/albums";
@@ -30,12 +31,21 @@ const prettify = (slug) => {
 // ---- collect albums: { season, slug, title, files: [absolute/relative source paths in display order] }
 const albums = [];
 
+// Upload time of an album = when its folder first entered git (fallback: folder mtime / now).
+const addedAt = (dir) => {
+    try {
+        const out = execFileSync("git", ["log", "--diff-filter=A", "--format=%ct", "--", dir], { encoding: "utf8" }).trim().split(/[^0-9]+/).filter(Boolean);
+        if (out.length) return Math.min(...out.map(Number)) * 1000;
+    } catch { /* not in git */ }
+    return fs.existsSync(dir) ? fs.statSync(dir).mtimeMs : Date.now();
+};
+
 if (fs.existsSync(FOLDER_SRC)) {
     for (const season of fs.readdirSync(FOLDER_SRC, { withFileTypes: true }).filter((e) => e.isDirectory() && e.name !== "uploads")) {
         for (const album of fs.readdirSync(path.join(FOLDER_SRC, season.name), { withFileTypes: true }).filter((e) => e.isDirectory())) {
             const dir = path.join(FOLDER_SRC, season.name, album.name);
             const files = fs.readdirSync(dir).filter((f) => EXT.has(path.extname(f).toLowerCase())).sort().map((f) => path.join(dir, f));
-            albums.push({ season: season.name, slug: album.name, title: prettify(album.name), files });
+            albums.push({ season: season.name, slug: album.name, title: prettify(album.name), files, added: addedAt(dir) });
         }
     }
 }
@@ -51,7 +61,7 @@ if (fs.existsSync(ALBUMS_SRC)) {
             const found = [path.join(UPLOADS, name), path.join(FOLDER_SRC, name)].find((c) => fs.existsSync(c));
             if (found) files.push(found); else console.warn(`[gallery] ${f}: foto non trovata: ${name}`);
         }
-        albums.push({ season, slug, title: data.title || prettify(slug), files });
+        albums.push({ season, slug, title: data.title || prettify(slug), files, added: fs.statSync(path.join(ALBUMS_SRC, f)).mtimeMs });
     }
 }
 
@@ -82,7 +92,7 @@ for (const album of albums) {
         }
         if (ok) photos.push(base);
     }
-    if (photos.length) manifest.push({ season: album.season, slug: album.slug, title: album.title, photos });
+    if (photos.length) manifest.push({ season: album.season, slug: album.slug, title: album.title, added: album.added, photos });
 }
 
 fs.writeFileSync(path.join(OUT, "manifest.json"), JSON.stringify(manifest, null, 2));

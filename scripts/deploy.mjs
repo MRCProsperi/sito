@@ -3,9 +3,11 @@
 //   FTP_HOST=...  FTP_USER=...  FTP_PASSWORD=...  FTP_REMOTE_DIR=/www   (FTP_SECURE=false to disable TLS)
 // Usage: npm run deploy            (uploads)
 //        npm run deploy -- --dry   (lists what would be uploaded)
+//        npm run deploy -- --full  (ignora cache locale, ricontrolla tutto sul server)
 import { Client } from "basic-ftp";
 import fs from "node:fs";
 import path from "node:path";
+import crypto from "node:crypto";
 
 function loadEnvFile(file) {
     if (!fs.existsSync(file)) return;
@@ -18,6 +20,8 @@ loadEnvFile(".env.local");
 
 const { FTP_HOST, FTP_USER, FTP_PASSWORD, FTP_REMOTE_DIR = "/", FTP_SECURE = "true" } = process.env;
 const dry = process.argv.includes("--dry");
+// --full: ignora la cache locale e ricontrolla ogni file sul server (confronto dimensione)
+const full = process.argv.includes("--full");
 const outDir = path.resolve("out");
 
 if (!fs.existsSync(path.join(outDir, "index.html"))) {
@@ -67,30 +71,51 @@ const LAST = new Set(["index.html", ".htaccess"]);
 const files = [...walk(outDir)].map((f) => path.relative(outDir, f).split(path.sep).join("/"));
 files.sort((a, b) => Number(LAST.has(a)) - Number(LAST.has(b)));
 
+// Local manifest {rel: sha1} of what was last uploaded: unchanged files cost zero FTP round-trips.
+const cacheFile = path.resolve(".deploy-cache.json");
+const cacheKey = `${FTP_HOST}:${FTP_REMOTE_DIR}`;
+let manifest = {};
+if (!full && fs.existsSync(cacheFile)) {
+    try { const c = JSON.parse(fs.readFileSync(cacheFile, "utf8")); if (c.key === cacheKey) manifest = c.files; } catch { /* corrupt cache: ignore */ }
+}
+const saveManifest = () => fs.writeFileSync(cacheFile, JSON.stringify({ key: cacheKey, files: manifest }));
+const hashOf = (f) => crypto.createHash("sha1").update(fs.readFileSync(f)).digest("hex");
+
+const todo = [];
+let skipped = 0;
+for (const rel of files) {
+    const hash = hashOf(path.join(outDir, rel));
+    if (!LAST.has(rel) && manifest[rel] === hash) { skipped++; continue; }
+    todo.push({ rel, hash });
+}
+console.log(`${todo.length} da controllare/caricare, ${skipped} invariati (cache locale).`);
+
 try {
-    await connect();
+    if (todo.length) await connect();
     const base = FTP_REMOTE_DIR.replace(/\/$/, "");
     const made = new Set();
-    let sent = 0, skipped = 0;
-    for (const rel of files) {
+    let sent = 0, same = 0;
+    for (const { rel, hash } of todo) {
         const local = path.join(outDir, rel);
         const remote = `${base}/${rel}`;
         const dir = path.posix.dirname(remote);
         await retry(async () => {
             if (!made.has(dir)) { await client.ensureDir(dir); made.add(dir); }
             const size = fs.statSync(local).size;
-            let same = false;
-            if (!LAST.has(rel)) { try { same = (await client.size(remote)) === size; } catch { /* not there yet */ } }
-            if (same) { skipped++; return; }
+            let equal = false;
+            // no cache entry (first run, --full, new file): ask server for size to avoid re-uploading
+            if (!(rel in manifest) && !LAST.has(rel)) { try { equal = (await client.size(remote)) === size; } catch { /* not there yet */ } }
+            if (equal) { same++; manifest[rel] = hash; return; }
             await client.uploadFrom(local, remote);
+            manifest[rel] = hash;
             sent++;
         });
-        if ((sent + skipped) % 100 === 0) console.log(`... ${sent} caricati, ${skipped} già presenti (${sent + skipped}/${files.length})`);
     }
-    console.log(`Upload completato su ${FTP_HOST}:${FTP_REMOTE_DIR}: ${sent} caricati, ${skipped} già presenti.`);
+    console.log(`Upload completato su ${FTP_HOST}:${FTP_REMOTE_DIR}: ${sent} caricati, ${same + skipped} già presenti.`);
 } catch (err) {
     console.error("Deploy fallito:", err.message);
     process.exitCode = 1;
 } finally {
+    saveManifest();
     client?.close();
 }

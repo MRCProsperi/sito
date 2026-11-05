@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { SEASON } from '@/lib/site';
 import { getAllMatches, getAllPages, getPageContent } from '@/lib/content';
 import { notFound } from 'next/navigation';
-import { Calendar, Clock, MapPin, ChevronRight, MoveLeft } from 'lucide-react';
+import { Calendar, Clock, MapPin, ChevronRight, MoveLeft, FileDown } from 'lucide-react';
 import Link from 'next/link';
 import fs from 'node:fs';
 import CalendarSubscribe from '@/components/CalendarSubscribe';
@@ -58,6 +58,8 @@ export default async function CalendarPage({ params }: { params: Promise<{ slug:
 
     const teamIcs = fs.existsSync(`public/calendari/${slug}.ics`) ? slug : null;
 
+    const pdfFile = fs.existsSync("public/pdf") ? fs.readdirSync("public/pdf").find((f) => f.startsWith(`calendario-${slug}-`) && f.endsWith(".pdf")) : null;
+
     return (
         <div className="bg-gray-50 min-h-screen pt-24 pb-20">
             <div className="max-w-4xl mx-auto px-4 sm:px-6">
@@ -83,6 +85,14 @@ export default async function CalendarPage({ params }: { params: Promise<{ slug:
                 {teamIcs && (
                     <div className="mb-8">
                         <CalendarSubscribe team={teamIcs} label={slug.toUpperCase()} />
+                    </div>
+                )}
+
+                {pdfFile && (
+                    <div className="mb-8 text-center">
+                        <a href={`/pdf/${pdfFile}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-lg bg-virtus-blue px-5 py-3 text-sm font-black uppercase tracking-wide text-white transition-colors hover:bg-virtus-gold hover:text-virtus-blue">
+                            <FileDown className="h-5 w-5" /> Scarica il calendario in PDF
+                        </a>
                     </div>
                 )}
 

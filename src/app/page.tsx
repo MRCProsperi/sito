@@ -12,7 +12,7 @@ import { romeTimestamp } from "@/lib/time";
 import StandingsWidget from "@/components/StandingsWidget";
 import SponsorsWidget from "@/components/SponsorsWidget";
 import HorizontalSponsorCarousel from "@/components/HorizontalSponsorCarousel";
-import { getAllStandings, getAllMatches, getAllNews, getSponsors } from "@/lib/content";
+import { getAllStandings, getAllMatches, teamRank, getAllNews, getSponsors } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: { absolute: "Virtus Velletri Basket | Basket e Minibasket a Velletri" },
@@ -53,7 +53,7 @@ export default function Home() {
       }, {})
   )
     .map((t) => ({ ...t, matches: t.matches.slice(0, 4) }))
-    .sort((a, b) => romeTimestamp(a.matches[0].date, a.matches[0].time) - romeTimestamp(b.matches[0].date, b.matches[0].time));
+    .sort((a, b) => teamRank(a.team) - teamRank(b.team));
 
   const newsCards = getAllNews()
     .slice(0, 3)

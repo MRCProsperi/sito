@@ -48,3 +48,4 @@ next-env.d.ts
 /public/calendari/
 /public/admin/
 /dr1foto
+.deploy-cache.json
