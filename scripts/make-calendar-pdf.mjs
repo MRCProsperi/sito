@@ -62,6 +62,9 @@ async function build({ file, title, subtitle, out }) {
     if (matches.length === 0) { console.log(`[calendar] ${file}: nessuna partita, salto.`); return; }
 
     const pdf = await PDFDocument.create();
+    // fixed-per-day metadata dates: same data => identical bytes (no spurious git changes on every build)
+    const day = new Date(new Date().toISOString().slice(0, 10));
+    pdf.setCreationDate(day); pdf.setModificationDate(day);
     pdf.setTitle(`Calendario ${title} ${SEASON} - Virtus Velletri`);
     pdf.setAuthor("Virtus Velletri Basket");
     const page = pdf.addPage([595.28, 841.89]);
