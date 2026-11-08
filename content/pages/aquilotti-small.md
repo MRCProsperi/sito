@@ -72,6 +72,18 @@ roster:
     position: "Aquilotti Small"
     year: "2017"
     image: "/images/imm_4.png"
+  - name: "Giorgio"
+    position: "Aquilotti Small"
+    year: "2017"
+    image: "/images/imm_5.png"
+  - name: "Manuel"
+    position: "Aquilotti Small"
+    year: "2017"
+    image: "/images/imm_6.png"
+  - name: "Lorenzo"
+    position: "Aquilotti Small"
+    year: "2017"
+    image: "/images/imm_7.png"
 standings: []
 calendar: []
 category: "Minibasket"
