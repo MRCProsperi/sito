@@ -92,7 +92,29 @@ events:
       - { number: 20, name: "Carmine Nardi", points: 14, starter: true }
       - { number: 24, name: "Valerio Nardini", points: 0 }
       - { number: 73, name: "Tommaso Locati", points: 2 }
-  - { title: "Virtus Velletri vs Basket Genzano", date: "2026-11-07", time: "18:30", location: "Palestra Polivalente Via Del Campo Sportivo Velletri (Rm)", category: "DR1" }
+  - title: "Virtus Velletri vs Basket Genzano"
+    date: "2026-11-07"
+    time: "18:30"
+    location: "Palestra Polivalente Via Del Campo Sportivo Velletri (Rm)"
+    category: "DR1"
+    score: "77-58"
+    quarters: "26-9, 21-15, 19-14, 11-20"
+    coach: "Luca Mei"
+    assistantCoach: "Claudio Pesoli"
+    officials: ["Stefano Cerini", "Tania Di Clemente"]
+    players:
+      - { number: 2, name: "Federico Podeschi", points: 8 }
+      - { number: 3, name: "Andrea Borro", points: 14, starter: true }
+      - { number: 9, name: "Raffaele Sica", points: 6 }
+      - { number: 10, name: "Edoardo Rosati", points: 0 }
+      - { number: 12, name: "Filippo Locati", points: 3, starter: true }
+      - { number: 14, name: "Lorenzo Marinelli", points: 12, starter: true }
+      - { number: 15, name: "Alessandro Di Leo", points: 6, starter: true }
+      - { number: 16, name: "Tommaso Salvatori", points: 0 }
+      - { number: 17, name: "Luca Battista", points: 2 }
+      - { number: 20, name: "Carmine Nardi", points: 20, starter: true }
+      - { number: 24, name: "Valerio Nardini", points: 0 }
+      - { number: 73, name: "Tommaso Locati", points: 6 }
   - { title: "Stelle Marine Basket vs Virtus Velletri", date: "2026-11-15", time: "18:30", location: "Palaassobalneari Piazza Regina Pacis 13 Roma (Rm)", category: "DR1" }
   - { title: "Virtus Velletri vs Club Marino Lions", date: "2026-11-21", time: "18:30", location: "Palestra Polivalente Via Del Campo Sportivo Velletri (Rm)", category: "DR1" }
   - { title: "Cinecittà Polaris vs Virtus Velletri", date: "2026-11-28", time: "18:00", location: "Tensostruttura Via Oppido Mamertina 100 Roma (Rm)", category: "DR1" }
