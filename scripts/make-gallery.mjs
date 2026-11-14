@@ -18,6 +18,7 @@ const ALBUMS_SRC = "content/albums";
 const UPLOADS = path.join(FOLDER_SRC, "uploads");
 const OUT = "public/galleria";
 const OUT_PRIVATE = "public/galleria-privata"; // albums listed in content/config/gallery-private.json: served only after login (see make-private-gallery.mjs)
+const DATES = (fs.existsSync("content/config/gallery-private.json") ? JSON.parse(fs.readFileSync("content/config/gallery-private.json", "utf8")).dates || {} : {}); // optional "stagione/album": "AAAA-MM-GG" to set the album date (sorting)
 const PRIVATE = new Set((fs.existsSync("content/config/gallery-private.json") ? JSON.parse(fs.readFileSync("content/config/gallery-private.json", "utf8")).albums || [] : []));
 const EXT = new Set([".jpg", ".jpeg", ".png", ".webp"]);
 
@@ -80,6 +81,8 @@ const manifestPrivate = [];
 let made = 0, skipped = 0;
 for (const album of albums) {
     const isPrivate = PRIVATE.has(`${album.season}/${album.slug}`);
+    const fixed = DATES[`${album.season}/${album.slug}`];
+    if (fixed) album.added = new Date(fixed).getTime();
     const outDir = path.join(isPrivate ? OUT_PRIVATE : OUT, album.season, album.slug);
     fs.mkdirSync(outDir, { recursive: true });
     const photos = [];
