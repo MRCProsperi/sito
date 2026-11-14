@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "prebuild": "node scripts/fetch-instagram.mjs && node scripts/make-calendar-pdf.mjs && node scripts/make-calendar-ics.mjs && node scripts/make-gallery.mjs && node scripts/publish-cms.mjs",
+    "prebuild": "node scripts/fetch-instagram.mjs && node scripts/make-calendar-pdf.mjs && node scripts/make-calendar-ics.mjs && node scripts/make-gallery.mjs && node scripts/make-private-gallery.mjs && node scripts/publish-cms.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",

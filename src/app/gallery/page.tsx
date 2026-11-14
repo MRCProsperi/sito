@@ -1,7 +1,7 @@
 import { Camera } from 'lucide-react';
 import { Metadata } from 'next';
 import GalleryBrowser from '@/components/GalleryBrowser';
-import { getGalleryAlbums } from '@/lib/gallery';
+import { getGalleryAlbums, publicAlbum } from '@/lib/gallery';
 
 const albums = getGalleryAlbums();
 
@@ -23,7 +23,7 @@ export default function GalleryPage() {
                 </div>
 
                 {albums.length > 0 ? (
-                    <GalleryBrowser albums={albums} />
+                    <GalleryBrowser albums={albums.map(publicAlbum)} />
                 ) : (
                     <div className="mx-auto max-w-md rounded-2xl border border-gray-100 bg-white p-10 text-center shadow-sm">
                         <Camera className="mx-auto mb-4 h-10 w-10 text-virtus-yellow" />

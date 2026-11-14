@@ -49,3 +49,7 @@ next-env.d.ts
 /public/admin/
 /dr1foto
 .deploy-cache.json
+
+# private galleries: generated at build time (password hash + protected photos)
+/public/riservata/
+/public/galleria-privata/

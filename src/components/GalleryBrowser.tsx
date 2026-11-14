@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { Camera } from "lucide-react";
+import { Camera, Lock } from "lucide-react";
 import type { GalleryAlbum } from "@/lib/gallery";
 
 const seasonLabel = (s: string) => s.replace("-", "/");
@@ -34,16 +34,26 @@ export default function GalleryBrowser({ albums }: { albums: GalleryAlbum[] }) {
                     <Link
                         key={album.slug}
                         href={`/gallery/${album.season}/${album.slug}`}
+                        prefetch={album.private ? false : undefined}
+                        // private albums are checked by the server: force a full page load so the login page can appear
+                        {...(album.private ? { onClick: (e: React.MouseEvent) => { e.preventDefault(); window.location.href = `/gallery/${album.season}/${album.slug}/`; } } : {})}
                         className="group block overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg"
                     >
                         <div className="relative aspect-[4/3] overflow-hidden bg-gray-200">
-                            {/* eslint-disable-next-line @next/next/no-img-element */}
-                            <img src={album.photos[0].thumb} alt={`Copertina: ${album.title}`} loading="lazy" className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105" />
+                            {album.private ? (
+                                <div className="flex h-full w-full flex-col items-center justify-center gap-2 bg-virtus-blue text-white">
+                                    <Lock className="h-10 w-10 text-virtus-yellow" />
+                                    <span className="text-xs font-black uppercase tracking-widest">Galleria riservata</span>
+                                </div>
+                            ) : (
+                                // eslint-disable-next-line @next/next/no-img-element
+                                <img src={album.photos[0].thumb} alt={`Copertina: ${album.title}`} loading="lazy" className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105" />
+                            )}
                         </div>
                         <div className="flex items-center justify-between gap-3 p-4">
                             <h2 className="font-display text-lg font-bold uppercase leading-snug tracking-tight text-virtus-blue">{album.title}</h2>
                             <span className="flex shrink-0 items-center gap-1 text-sm font-medium text-gray-400">
-                                <Camera className="h-4 w-4" /> {album.photos.length}
+                                <Camera className="h-4 w-4" /> {album.count}
                             </span>
                         </div>
                     </Link>

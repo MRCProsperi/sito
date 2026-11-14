@@ -27,3 +27,9 @@ Senza foto: Chiominto, F. Locati (coach), Remiddi, S. Cerini, Di Clemente.
 - News: 4 articoli (calendario DR1, girone U17, ritorno Mancini, nuova veste grafica).
 - Calendari DR1 e U17 verificati sui PDF FIGC; classifica U17 vuota.
 - SEO: fatti CODE-1, 2, 4, 5; CODE-3 lasciato volutamente.
+
+## Gallerie con password
+- Per proteggere un album: aggiungi `"stagione/album"` (es. `"2026-27/pulcini-ariccia"`) in `content/config/gallery-private.json`, poi commit (l'hook fa build e deploy).
+- La password è `GALLERY_PASSWORD` in `.env.local` (non va nel repo). Cambiarla invalida i login già fatti.
+- Pagine e foto dell'album passano da `riservata/gate.php` (regole nel blocco `private-gallery` di `public/.htaccess`, generato da `scripts/make-private-gallery.mjs`). Cookie di 30 giorni. In `/gallery` l'album compare con il lucchetto, senza foto, e non è nella sitemap.
+- In locale (`next dev`) non ci sono PHP/Apache: la protezione si vede solo online.

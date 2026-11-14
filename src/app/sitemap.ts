@@ -27,7 +27,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...staticRoutes.map((p) => ({ url: url(p) })),
     ...pages.map((p) => ({ url: url(`/${p.slug}`) })),
     ...calendarSlugs.map((s) => ({ url: url(`/calendario/${s}`) })),
-    ...getGalleryAlbums().map((a) => ({ url: url(`/gallery/${a.season}/${a.slug}`) })),
+    ...getGalleryAlbums().filter((a) => !a.private).map((a) => ({ url: url(`/gallery/${a.season}/${a.slug}`) })),
     ...getAllNews().map((n) => ({
       url: url(`/news/${n.slug}`),
       lastModified: n.meta.date ? new Date(n.meta.date) : undefined,

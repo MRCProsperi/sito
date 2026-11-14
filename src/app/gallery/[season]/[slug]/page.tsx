@@ -18,6 +18,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
     const { season, slug } = await params;
     const album = getGalleryAlbum(season, slug);
     if (!album) return { title: 'Album non trovato' };
+    if (album.private) return { title: `${album.title} - Galleria riservata`, robots: { index: false, follow: false } };
     return {
         title: `${album.title} - Galleria fotografica`,
         description: `${album.photos.length} foto: ${album.title}, stagione ${season.replace('-', '/')}.`,

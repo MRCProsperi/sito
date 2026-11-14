@@ -17,6 +17,8 @@ const FOLDER_SRC = "content/gallery";
 const ALBUMS_SRC = "content/albums";
 const UPLOADS = path.join(FOLDER_SRC, "uploads");
 const OUT = "public/galleria";
+const OUT_PRIVATE = "public/galleria-privata"; // albums listed in content/config/gallery-private.json: served only after login (see make-private-gallery.mjs)
+const PRIVATE = new Set((fs.existsSync("content/config/gallery-private.json") ? JSON.parse(fs.readFileSync("content/config/gallery-private.json", "utf8")).albums || [] : []));
 const EXT = new Set([".jpg", ".jpeg", ".png", ".webp"]);
 
 const safe = (s) => String(s).replace(/[^a-zA-Z0-9_-]+/g, "-").replace(/^-+|-+$/g, "");
@@ -67,15 +69,18 @@ if (fs.existsSync(ALBUMS_SRC)) {
 
 if (!albums.length) {
     fs.rmSync(OUT, { recursive: true, force: true });
+    fs.rmSync(OUT_PRIVATE, { recursive: true, force: true });
     console.log("[gallery] nessun album: salto.");
     process.exit(0);
 }
 
 const wanted = new Set();
 const manifest = [];
+const manifestPrivate = [];
 let made = 0, skipped = 0;
 for (const album of albums) {
-    const outDir = path.join(OUT, album.season, album.slug);
+    const isPrivate = PRIVATE.has(`${album.season}/${album.slug}`);
+    const outDir = path.join(isPrivate ? OUT_PRIVATE : OUT, album.season, album.slug);
     fs.mkdirSync(outDir, { recursive: true });
     const photos = [];
     for (const input of album.files) {
@@ -92,11 +97,16 @@ for (const album of albums) {
         }
         if (ok) photos.push(base);
     }
-    if (photos.length) manifest.push({ season: album.season, slug: album.slug, title: album.title, added: album.added, photos });
+    if (photos.length) (isPrivate ? manifestPrivate : manifest).push({ season: album.season, slug: album.slug, title: album.title, added: album.added, photos });
 }
 
+fs.mkdirSync(OUT, { recursive: true });
 fs.writeFileSync(path.join(OUT, "manifest.json"), JSON.stringify(manifest, null, 2));
 wanted.add(path.resolve(path.join(OUT, "manifest.json")));
+if (manifestPrivate.length) {
+    fs.writeFileSync(path.join(OUT_PRIVATE, "manifest.json"), JSON.stringify(manifestPrivate, null, 2));
+    wanted.add(path.resolve(path.join(OUT_PRIVATE, "manifest.json")));
+}
 
 // remove derived files whose original was deleted
 (function clean(dir) {
@@ -106,5 +116,15 @@ wanted.add(path.resolve(path.join(OUT, "manifest.json")));
         else if (!wanted.has(path.resolve(full))) fs.unlinkSync(full);
     }
 })(OUT);
+if (fs.existsSync(OUT_PRIVATE)) {
+    (function clean(dir) {
+        for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+            const full = path.join(dir, e.name);
+            if (e.isDirectory()) { clean(full); if (!fs.readdirSync(full).length) fs.rmdirSync(full); }
+            else if (!wanted.has(path.resolve(full))) fs.unlinkSync(full);
+        }
+    })(OUT_PRIVATE);
+    if (!fs.readdirSync(OUT_PRIVATE).length) fs.rmdirSync(OUT_PRIVATE);
+}
 
 console.log(`[gallery] ${manifest.length} album, ${made} immagini create, ${skipped} già pronte.`);
