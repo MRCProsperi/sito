@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { SEASON } from '@/lib/site';
-import { getAllMatches, getAllPages, getPageContent } from '@/lib/content';
+import { getAllMatches, getAllPages, getPageContent, pageSlugOf, TEAM_GROUPS } from '@/lib/content';
 import { notFound } from 'next/navigation';
 import { Calendar, Clock, MapPin, ChevronRight, MoveLeft, FileDown } from 'lucide-react';
 import Link from 'next/link';
@@ -23,24 +23,26 @@ function outcome(title: string, score?: string): 'V' | 'P' | 'N' | null {
 
 export async function generateStaticParams() {
     const pages = getAllPages();
-    return pages.map((page) => ({
-        slug: page?.slug,
-    })).filter(p => p.slug);
+    const slugs = new Set<string>(pages.map((p) => p?.slug).filter(Boolean) as string[]);
+    Object.values(TEAM_GROUPS).flat().forEach((t) => slugs.add(t.slug));
+    return [...slugs].map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
     const { slug } = await params;
-    const page = getPageContent(slug);
+    const page = getPageContent(pageSlugOf(slug));
+    const label = Object.values(TEAM_GROUPS).flat().find((t) => t.slug === slug)?.label ?? page?.meta.title;
     if (!page) return { title: 'Calendario non trovato' };
     return {
-        title: `Calendario ${page.meta.title}`,
-        description: `Calendario delle partite ${page.meta.title} della Virtus Velletri.`,
+        title: `Calendario ${label}`,
+        description: `Calendario delle partite ${label} della Virtus Velletri.`,
         alternates: { canonical: `/calendario/${slug}` },
     };
 }
 
 export default async function CalendarPage({ params }: { params: Promise<{ slug: string }> }) {
     const { slug } = await params;
+    const teamLabel = TEAM_GROUPS[pageSlugOf(slug)]?.find((t) => t.slug === slug)?.label;
     const allMatches = getAllMatches();
 
     // Filter matches for this team
@@ -66,7 +68,7 @@ export default async function CalendarPage({ params }: { params: Promise<{ slug:
 
                 {/* Back Button */}
                 <Link
-                    href={`/${slug}`}
+                    href={`/${pageSlugOf(slug)}`}
                     className="inline-flex items-center text-virtus-blue hover:text-virtus-gold mb-8 font-bold transition-colors group"
                 >
                     <MoveLeft className="w-5 h-5 mr-2 group-hover:-translate-x-1 transition-transform" />
@@ -75,7 +77,7 @@ export default async function CalendarPage({ params }: { params: Promise<{ slug:
 
                 <div className="mb-10 text-center">
                     <h1 className="page-title mb-2">
-                        Calendario Completo
+                        Calendario Completo{teamLabel ? ` ${teamLabel}` : ''}
                     </h1>
                     <p className="text-gray-500 font-bold uppercase tracking-widest text-sm">
                         Stagione {SEASON}
@@ -84,7 +86,7 @@ export default async function CalendarPage({ params }: { params: Promise<{ slug:
 
                 {teamIcs && (
                     <div className="mb-8">
-                        <CalendarSubscribe team={teamIcs} label={slug.toUpperCase()} />
+                        <CalendarSubscribe team={teamIcs} label={(teamLabel ?? slug).toUpperCase()} />
                     </div>
                 )}
 

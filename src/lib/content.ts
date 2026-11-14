@@ -53,8 +53,14 @@ export function getAllPages() {
 // NEW MIGRATED METHODS FOR STANDINGS AND MATCHES
 // ----------------------------------------------------------------------------
 
-// Display order of the teams on the site: DR1, U17, U15, U14, then the rest
-export const TEAM_ORDER = ['dr1', 'under-17', 'under-15', 'under-14'];
+// Display order of the teams on the site: DR1, U17, U16, U15, U14, then the rest
+export const TEAM_ORDER = ['dr1', 'under-17', 'under-16', 'under-15', 'under-14'];
+// Teams that share one page on the site but have their own matches, standings, PDF and ics
+export const TEAM_GROUPS: Record<string, { slug: string; label: string }[]> = {
+    "under-15": [{ slug: "under-15", label: "Under 15" }, { slug: "under-16", label: "Under 16" }],
+};
+export const pageSlugOf = (slug: string) => Object.keys(TEAM_GROUPS).find((k) => TEAM_GROUPS[k].some((t) => t.slug === slug)) ?? slug;
+export const groupSlugs = (slug: string) => (TEAM_GROUPS[slug] ?? [{ slug, label: slug }]).map((t) => t.slug);
 export const teamRank = (slug?: string) => {
     const i = TEAM_ORDER.indexOf(String(slug));
     return i === -1 ? TEAM_ORDER.length : i;

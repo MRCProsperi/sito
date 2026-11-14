@@ -10,7 +10,8 @@ const CALENDARS = [
     { file: "dr1", title: "DR1", subtitle: `Stagione ${SEASON}`, out: "calendario-dr1-2026-27.pdf" },
     { file: "under-17", title: "UNDER 17", subtitle: `Under 17 Gold · Fase di qualificazione · Stagione ${SEASON}`, out: "calendario-under-17-2026-27.pdf" },
     { file: "under-14", title: "UNDER 14", subtitle: `Under 14 Regionale · Girone E · Fase di qualificazione · Stagione ${SEASON}`, out: "calendario-under-14-2026-27.pdf" },
-    { file: "under-15", title: "UNDER 15", subtitle: `Under 15 Regionale · Girone D · Fase di qualificazione · Stagione ${SEASON}`, out: "calendario-under-15-2026-27.pdf" },
+    { file: "under-15", title: "UNDER 15", subtitle: `Under 15 Regionale Girone D · Fase di qualificazione · Stagione ${SEASON}`, out: "calendario-under-15-2026-27.pdf" },
+    { file: "under-16", title: "UNDER 16", subtitle: `Under 16 · Fase di qualificazione · Stagione ${SEASON}`, out: "calendario-under-16-2026-27.pdf" },
     { file: "esordienti", title: "ESORDIENTI", subtitle: `Trofeo Esordienti · Prima Provinciale Roma · Girone Viola · Prima fase · Stagione ${SEASON}`, out: "calendario-esordienti-2026-27.pdf" },
 ];
 

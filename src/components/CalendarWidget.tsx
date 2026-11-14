@@ -15,10 +15,16 @@ interface CalendarWidgetProps {
     teamSlug?: string;
     title?: string;
     showCalendarLink?: boolean;
+    calendars?: { slug: string; label: string }[]; // several calendars for one page (Under 15 and Under 16)
 }
 
-export default function CalendarWidget({ events, teamSlug, title = "Prossime Gare", showCalendarLink = true }: CalendarWidgetProps) {
+export default function CalendarWidget({ events, teamSlug, title = "Prossime Gare", showCalendarLink = true, calendars }: CalendarWidgetProps) {
     const calendarUrl = teamSlug ? `/calendario/${teamSlug}` : "/calendario";
+
+    const linkClass = "block w-full mt-6 bg-virtus-blue hover:bg-virtus-blue/90 text-white text-center py-2 rounded-md transition-colors text-xs font-bold uppercase tracking-wide";
+    const CalendarLinks = () => calendars && calendars.length > 1
+        ? <>{calendars.map((c) => <Link key={c.slug} href={`/calendario/${c.slug}`} className={linkClass}>Risultati e Calendario {c.label}</Link>)}</>
+        : <Link href={calendarUrl} className={linkClass}>Risultati e Calendario</Link>;
 
     if (!events || events.length === 0) {
         return (
@@ -32,14 +38,7 @@ export default function CalendarWidget({ events, teamSlug, title = "Prossime Gar
                 <div className="py-8 text-center">
                     <p className="text-gray-400 font-medium italic">Nessuna partita inserita</p>
                 </div>
-                {showCalendarLink && (
-                    <Link
-                        href={calendarUrl}
-                        className="block w-full mt-6 bg-virtus-blue hover:bg-virtus-blue/90 text-white text-center py-2 rounded-md transition-colors text-xs font-bold uppercase tracking-wide"
-                    >
-                        Risultati e Calendario
-                    </Link>
-                )}
+                {showCalendarLink && <CalendarLinks />}
             </section>
         );
     }
@@ -102,14 +101,7 @@ export default function CalendarWidget({ events, teamSlug, title = "Prossime Gar
                 })}
             </div>
 
-            {showCalendarLink && (
-                <Link
-                    href={calendarUrl}
-                    className="block w-full mt-6 bg-virtus-blue hover:bg-virtus-blue/90 text-white text-center py-2 rounded-md transition-colors text-xs font-bold uppercase tracking-wide"
-                >
-                    Risultati e Calendario
-                </Link>
-            )}
+            {showCalendarLink && <CalendarLinks />}
         </section>
     );
 }

@@ -7,7 +7,7 @@ import StandingsWidget from '@/components/StandingsWidget';
 import CalendarWidget from '@/components/CalendarWidget';
 import ContactForm from '@/components/ContactForm';
 import SponsorsWidget from '@/components/SponsorsWidget';
-import { getAllStandings, getAllMatches, getSponsors } from '@/lib/content';
+import { groupSlugs, TEAM_GROUPS, getAllStandings, getAllMatches, getSponsors } from '@/lib/content';
 import type { StandingRow } from '@/components/StandingsWidget';
 import type { CalendarEvent } from '@/components/CalendarWidget';
 
@@ -206,9 +206,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
                             // Filter standings for this specific page
                             const allStandings = getAllStandings();
                             const pageStandings = allStandings.filter((s) =>
-                                s.team_slug === slug ||
-                                (s.team_slug && slug.includes(s.team_slug)) ||
-                                (s.team_slug && s.team_slug.includes(slug))
+                                groupSlugs(slug).includes(s.team_slug)
                             );
 
                             if (pageStandings.length > 0) {
@@ -226,9 +224,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
                             const allMatches = getAllMatches();
 
                             const teamMatches = allMatches.filter((e) =>
-                                e.teamId === slug ||
-                                (e.teamId && slug.includes(e.teamId)) ||
-                                (e.teamId && e.teamId.includes(slug))
+                                groupSlugs(slug).includes(String(e.teamId))
                             );
                             // /calendario/<slug> exists only for teams with matches
                             const hasCalendar = teamMatches.length > 0;
@@ -239,7 +235,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
                                 .slice(0, 5);
 
                             if (pageEvents.length > 0) {
-                                return <CalendarWidget events={pageEvents} teamSlug={slug} showCalendarLink={hasCalendar} />;
+                                return <CalendarWidget events={pageEvents} teamSlug={slug} showCalendarLink={hasCalendar} calendars={TEAM_GROUPS[slug]} />;
                             } else if (page.meta.calendar && (page.meta.calendar as CalendarEvent[]).length > 0) {
                                 const calendarItems = (page.meta.calendar as CalendarEvent[])
                                     .filter((e) => new Date(e.date) >= today)
