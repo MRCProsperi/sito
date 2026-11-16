@@ -2,7 +2,7 @@
 title: Partite U16
 team_slug: under-16
 events:
-  - { title: "S. Nilo Basket vs Virtus Velletri", date: "2026-11-15", time: "17:00", location: "Palazzetto Dello Sport Via G. Quattrucci Grottaferrata (Rm)", category: "Under 16" }
+  - { title: "S. Nilo Basket vs Virtus Velletri", date: "2026-11-15", time: "17:00", location: "Palazzetto Dello Sport Via G. Quattrucci Grottaferrata (Rm)", category: "Under 16", score: "67-34", quarters: "20-6, 14-8, 25-11, 8-9", coach: "Massimo Mancini", players: [{ number: 8, name: "Lorenzo Romani", points: 3 }, { number: 10, name: "Gabriele Morreale", points: 7, starter: true }, { number: 11, name: "Tommaso Salvatori", points: 12, starter: true }, { number: 18, name: "Leonardo Tassinari", points: 8, starter: true }, { number: 19, name: "Maxim Bondi", points: 0, starter: true }, { number: 20, name: "Mattia Caiola", points: 0 }, { number: 21, name: "Giovanni Gasbarri", points: 0 }, { number: 36, name: "Alessio Gariaoui", points: 0 }, { number: 99, name: "Francesco Marzullo", points: 4, starter: true }] }
   - { title: "Virtus Velletri vs Scuola Basket Frosinone", date: "2026-11-20", time: "18:45", location: "Palestra Polivalente Via Del Campo Sportivo Velletri (Rm)", category: "Under 16" }
   - { title: "Smit Roma Centro vs Virtus Velletri", date: "2026-11-28", time: "15:45", location: "Pressostatico Tellene Via C. Villa Roma (Rm)", category: "Under 16" }
   - { title: "Virtus Velletri vs Tiger Roma", date: "2026-12-04", time: "18:45", location: "Palestra Polivalente Via Del Campo Sportivo Velletri (Rm)", category: "Under 16" }
