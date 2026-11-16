@@ -115,7 +115,25 @@ events:
       - { number: 20, name: "Carmine Nardi", points: 20, starter: true }
       - { number: 24, name: "Valerio Nardini", points: 0 }
       - { number: 73, name: "Tommaso Locati", points: 6 }
-  - { title: "Stelle Marine Basket vs Virtus Velletri", date: "2026-11-15", time: "18:30", location: "Palaassobalneari Piazza Regina Pacis 13 Roma (Rm)", category: "DR1" }
+  - title: "Stelle Marine Basket vs Virtus Velletri"
+    date: "2026-11-15"
+    time: "18:30"
+    location: "Palaassobalneari Piazza Regina Pacis 13 Roma (Rm)"
+    category: "DR1"
+    score: "70-78"
+    quarters: "24-16, 23-21, 7-24, 16-17"
+    coach: "Luca Mei"
+    players:
+      - { number: 2, name: "Federico Podeschi", points: 6 }
+      - { number: 3, name: "Andrea Borro", points: 14, starter: true }
+      - { number: 9, name: "Raffaele Sica", points: 5, starter: true }
+      - { number: 10, name: "Edoardo Rosati", points: 0 }
+      - { number: 12, name: "Filippo Locati", points: 7, starter: true }
+      - { number: 14, name: "Lorenzo Marinelli", points: 25, starter: true }
+      - { number: 15, name: "Alessandro Di Leo", points: 15, starter: true }
+      - { number: 17, name: "Luca Battista", points: 0 }
+      - { number: 20, name: "Carmine Nardi", points: 0 }
+      - { number: 73, name: "Tommaso Locati", points: 6 }
   - { title: "Virtus Velletri vs Club Marino Lions", date: "2026-11-21", time: "18:30", location: "Palestra Polivalente Via Del Campo Sportivo Velletri (Rm)", category: "DR1" }
   - { title: "Cinecittà Polaris vs Virtus Velletri", date: "2026-11-28", time: "18:00", location: "Tensostruttura Via Oppido Mamertina 100 Roma (Rm)", category: "DR1" }
   - { title: "Virtus Velletri vs Olimpia Roma S.Venanzio", date: "2026-12-04", time: "20:45", location: "Palestra Polivalente Via Del Campo Sportivo Velletri (Rm)", category: "DR1" }
