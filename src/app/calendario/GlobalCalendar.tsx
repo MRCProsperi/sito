@@ -38,7 +38,7 @@ export default function GlobalCalendar({ initialMatches }: { initialMatches: Mat
         // Category Filter
         if (activeTab === 'dr1') filtered = initialMatches.filter(m => m.teamId === 'dr1');
         else if (activeTab === 'youth') filtered = initialMatches.filter(m => m.teamId?.startsWith('under-'));
-        else if (activeTab === 'amatoriale') filtered = initialMatches.filter(m => m.teamId === 'amatoriale');
+        else if (activeTab === 'amatoriale') filtered = initialMatches.filter(m => m.teamId === 'amatoriale' || m.teamId === 'amatori-uisp');
 
         // Status Filter
         if (statusFilter === 'upcoming') {

@@ -12,6 +12,8 @@ const CALENDARS = [
     { file: "under-14", title: "UNDER 14", subtitle: `Under 14 Regionale · Girone E · Fase di qualificazione · Stagione ${SEASON}`, out: "calendario-under-14-2026-27.pdf" },
     { file: "under-15", title: "UNDER 15", subtitle: `Under 15 Regionale Girone D · Fase di qualificazione · Stagione ${SEASON}`, out: "calendario-under-15-2026-27.pdf" },
     { file: "under-16", title: "UNDER 16", subtitle: `Under 16 · Fase di qualificazione · Stagione ${SEASON}`, out: "calendario-under-16-2026-27.pdf" },
+    { file: "amatori-uisp", title: "AMATORI UISP", subtitle: `Amatori Gold · Girone Amatoriale 2 · Stagione ${SEASON}`, out: "calendario-amatori-uisp-2026-27.pdf" },
+    { file: "scoiattoli-big-giallo", title: "SCOIATTOLI BIG GIALLO", subtitle: `Scoiattoli · Girone Viola · Prima fase · Stagione ${SEASON}`, out: "calendario-scoiattoli-big-giallo-2026-27.pdf" },
     { file: "esordienti", title: "ESORDIENTI", subtitle: `Trofeo Esordienti · Prima Provinciale Roma · Girone Viola · Prima fase · Stagione ${SEASON}`, out: "calendario-esordienti-2026-27.pdf" },
 ];
 

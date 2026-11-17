@@ -70,7 +70,7 @@ function build(name, matches, file) {
     return lines.map(fold).join("\r\n") + "\r\n";
 }
 
-const NAMES = { dr1: "Virtus Velletri - DR1", "under-17": "Virtus Velletri - Under 17", amatoriale: "Virtus Velletri - Amatori", "under-13": "Virtus Velletri - Under 13", "under-14": "Virtus Velletri - Under 14", "under-15": "Virtus Velletri - Under 15", "under-16": "Virtus Velletri - Under 16", esordienti: "Virtus Velletri - Esordienti" };
+const NAMES = { dr1: "Virtus Velletri - DR1", "under-17": "Virtus Velletri - Under 17", amatoriale: "Virtus Velletri - Amatori", "amatori-uisp": "Virtus Velletri - Amatori UISP", "scoiattoli-big-giallo": "Virtus Velletri - Scoiattoli Big Giallo", "under-13": "Virtus Velletri - Under 13", "under-14": "Virtus Velletri - Under 14", "under-15": "Virtus Velletri - Under 15", "under-16": "Virtus Velletri - Under 16", esordienti: "Virtus Velletri - Esordienti" };
 
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
