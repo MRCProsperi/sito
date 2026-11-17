@@ -85,6 +85,5 @@ category: "Amatori"
 # Amatori UISP
 
 La squadra Amatori UISP della Virtus Velletri, allenata da Claudio Pesoli.
-*Dati in fase di aggiornamento.*
 
 **Iscrizioni 2026-27:** [Scarica il modulo di iscrizione Amatori (PDF)](/pdf/modulo-iscrizione-amatori-26-27.pdf)

@@ -54,6 +54,5 @@ category: "Amatori"
 
 La squadra Amatoriale della Virtus Velletri.
 Per chi non smette mai di amare questo sport.
-*Dati in fase di aggiornamento.*
 
 **Iscrizioni 2026-27:** [Scarica il modulo di iscrizione Amatori (PDF)](/pdf/modulo-iscrizione-amatori-26-27.pdf)

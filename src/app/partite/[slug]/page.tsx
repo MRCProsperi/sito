@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
-import { getMatchBySlug, getAllMatches } from '@/lib/content';
+import { getMatchBySlug, getAllMatches, pageSlugOf } from '@/lib/content';
 import { notFound } from 'next/navigation';
-import { Calendar, Clock, MapPin, Navigation, MoveLeft } from 'lucide-react';
+import { Calendar, Clock, MapPin, Navigation, MoveLeft, Home } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
 
@@ -60,14 +60,23 @@ export default async function MatchPage({ params }: { params: Promise<{ slug: st
         <div className="bg-gray-50 min-h-screen pt-24 pb-20">
             <div className="max-w-3xl mx-auto px-4 sm:px-6">
 
-                {/* Back Button */}
-                <Link
-                    href={`/${match.teamId}`}
-                    className="inline-flex items-center text-virtus-blue hover:text-virtus-gold mb-8 font-bold transition-colors group"
-                >
-                    <MoveLeft className="w-5 h-5 mr-2 group-hover:-translate-x-1 transition-transform" />
-                    Torna alla squadra
-                </Link>
+                {/* Back buttons */}
+                <div className="mb-8 flex flex-wrap items-center gap-x-8 gap-y-3">
+                    <Link
+                        href={`/${pageSlugOf(String(match.teamId))}`}
+                        className="inline-flex items-center text-virtus-blue hover:text-virtus-gold font-bold transition-colors group"
+                    >
+                        <MoveLeft className="w-5 h-5 mr-2 group-hover:-translate-x-1 transition-transform" />
+                        Torna alla squadra
+                    </Link>
+                    <Link
+                        href="/"
+                        className="inline-flex items-center text-virtus-blue hover:text-virtus-gold font-bold transition-colors group"
+                    >
+                        <Home className="w-5 h-5 mr-2" />
+                        Torna alla home
+                    </Link>
+                </div>
 
                 <div className="bg-white rounded-3xl shadow-xl overflow-hidden border border-gray-100">
                     {/* Header */}

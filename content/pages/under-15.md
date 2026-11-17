@@ -58,4 +58,3 @@ category: "Giovanili"
 
 Campionato Under 15.
 Si lavora sui fondamentali.
-*Dati in fase di aggiornamento.*

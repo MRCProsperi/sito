@@ -68,4 +68,3 @@ category: "Giovanili"
 
 Campionato Under 14.
 Nuove sfide.
-*Dati in fase di aggiornamento.*

@@ -93,4 +93,3 @@ Il vivaio cresce.
 ![Under 17 Virtus Velletri 2026/27 con coach Massimiliano Ricca](/images/team/under-17.jpg)
 
 [Guarda tutte le foto](/gallery/2026-27/under-17-foto-squadra)
-*Dati in fase di aggiornamento.*

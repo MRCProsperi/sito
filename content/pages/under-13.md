@@ -50,4 +50,3 @@ category: "Giovanili"
 
 Campionato Under 13.
 L'inizio dell'agonistica.
-*Dati in fase di aggiornamento.*
