@@ -2,7 +2,7 @@
 title: Partite U13
 team_slug: under-13
 events:
-  - { title: "Virtus Velletri vs Agrimoderna Jungle Team Palestrina", date: "2026-11-18", time: "16:15", location: "Palestra Polivalente Via Del Campo Sportivo Velletri (Rm)", category: "Under 13" }
+  - { title: "Virtus Velletri vs Agrimoderna Jungle Team Palestrina", date: "2026-11-18", time: "16:15", location: "Palestra Polivalente Via Del Campo Sportivo Velletri (Rm)", category: "Under 13", score: "65-40", quarters: "23-11, 13-10, 24-14, 5-5", coach: "Claudio Pesoli", players: [{ number: 0, name: "Giulio Claudio Tondo", points: 6 }, { number: 18, name: "Corrado Giammona", points: 2 }, { number: 24, name: "Ettore De Sanctis", points: 30 }, { number: 25, name: "Alessandro Amadei", points: 2 }, { number: 41, name: "Mattia Ioni", points: 0 }, { number: 42, name: "Valerio Cupellaro", points: 4 }, { number: 52, name: "Michele Argenti", points: 0 }, { number: 53, name: "Leonardo Ortega Manrique", points: 0 }, { number: 83, name: "Carmen Marena", points: 0 }, { number: 84, name: "Francesco Cardone", points: 21 }] }
   - { title: "Club Marino Lions vs Virtus Velletri", date: "2026-11-29", time: "09:15", location: "Palestra Comunale Via Appia Nuova Km 18,800 Marino (Rm)", category: "Under 13" }
   - { title: "Unione Cest. BK Lanuvio vs Virtus Velletri", date: "2026-12-05", time: "11:30", location: "Palestra Comunale Via Passo Della Corte 10 Lanuvio (Rm)", category: "Under 13" }
   - { title: "Virtus Velletri vs Club Basket Frascati", date: "2026-12-09", time: "17:30", location: "Palestra Polivalente Via Del Campo Sportivo Velletri (Rm)", category: "Under 13" }
