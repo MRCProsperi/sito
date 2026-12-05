@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 640" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="bg" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0c1530"/>
+      <stop offset="0.6" stop-color="#1F325A"/>
+      <stop offset="1" stop-color="#2d4a85"/>
+    </linearGradient>
+  </defs>
+  <rect width="1920" height="640" fill="url(#bg)"/>
+  <!-- key / paint area -->
+  <g fill="none" stroke="#F7A211" stroke-opacity="0.4" stroke-width="5">
+    <rect x="1160" y="-10" width="360" height="420"/>
+    <circle cx="1340" cy="410" r="180"/>
+    <path d="M 1100 -10 L 1100 120 A 400 400 0 0 0 1580 120 L 1580 -10" stroke-opacity="0.25"/>
+  </g>
+  <circle cx="1340" cy="60" r="34" fill="none" stroke="#F7A211" stroke-opacity="0.85" stroke-width="8"/>
+  <circle cx="420" cy="300" r="200" fill="#F7A211" opacity="0.1"/>
+  <circle cx="420" cy="300" r="110" fill="#F7A211" opacity="0.12"/>
+  <rect x="0" y="600" width="1920" height="40" fill="#F7A211" opacity="0.9"/>
+</svg>

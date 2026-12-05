@@ -67,6 +67,7 @@ buttons:
 ---
 ```
 
+- **Data dell'articolo = giorno dopo la partita** (regola dell'utente): `date` e prefisso del nome file sono `data partita + 1 giorno` (partita 28/11 → `2026-11-29-...`). Non cambiare la data della partita in `content/matches/`.
 - Struttura del testo: apertura breve, `## La partita` (un paragrafo per quarto, con i protagonisti), `## Il tabellino` (risultato, parziali, giocatori con nome e cognome su una riga, allenatore, vice, dirigenti), prossimo impegno dal calendario, "Forza Virtus!".
 - Scrivi in modo scorrevole e specifico, non copiare il recap IA. L'utente ha già bocciato un testo troppo meccanico. Usa solo fatti che hai (parziali, protagonisti, serie).
 - Il sito non renderizza le tabelle markdown (niente GFM): usa elenchi o righe.

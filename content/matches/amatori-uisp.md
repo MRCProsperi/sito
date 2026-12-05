@@ -2,9 +2,9 @@
 title: Partite Amatori UISP
 team_slug: amatori-uisp
 events:
-  - { title: "Motta Camastra vs Virtus Velletri", date: "2026-11-25", time: "21:00", location: "IC Scala Via Ciminà 34 Roma (Rm)", category: "Amatori UISP" }
-  - { title: "Virtus Velletri vs CBF Sporting Monteporzio Penguinz", date: "2026-12-01", time: "20:40", location: "Liceo Landi Via S. D'Acquisto 61 Velletri (Rm)", category: "Amatori UISP" }
-  - { title: "VIOS Basket vs Virtus Velletri", date: "2026-12-03", time: "21:45", location: "G Sport Village Via Raffaello Nasini Roma (Rm)", category: "Amatori UISP" }
+  - { title: "Motta Camastra vs Virtus Velletri", date: "2026-11-25", time: "21:00", location: "IC Scala Via Ciminà 34 Roma (Rm)", category: "Amatori UISP", score: "72-62" }
+  - { title: "Virtus Velletri vs CBF Sporting Monteporzio Penguinz", date: "2026-12-01", time: "20:40", location: "Liceo Landi Via S. D'Acquisto 61 Velletri (Rm)", category: "Amatori UISP", score: "70-63" }
+  - { title: "VIOS Basket vs Virtus Velletri", date: "2026-12-03", time: "21:45", location: "G Sport Village Via Raffaello Nasini Roma (Rm)", category: "Amatori UISP", score: "65-49" }
   - { title: "Virtus Velletri vs Basket Velester", date: "2026-12-15", time: "20:40", location: "Liceo Landi Via S. D'Acquisto 61 Velletri (Rm)", category: "Amatori UISP" }
   - { title: "Virtus Velletri vs CS Peter Pan", date: "2027-01-12", time: "20:40", location: "Liceo Landi Via S. D'Acquisto 61 Velletri (Rm)", category: "Amatori UISP" }
   - { title: "Casilino 23 Basket vs Virtus Velletri", date: "2027-01-17", time: "19:00", location: "Tensostruttura Via Torre Annunziata 2 Roma (Rm)", category: "Amatori UISP" }

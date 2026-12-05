@@ -2,6 +2,7 @@
 export const NEWS_CATEGORIES = {
     dr1: { label: 'DR1', bg: '/images/news-bg/dr1.svg' },
     giovanili: { label: 'Giovanili', bg: '/images/news-bg/giovanili.svg' },
+    amatori: { label: 'Amatori', bg: '/images/news-bg/amatori.svg' },
     minibasket: { label: 'Minibasket', bg: '/images/news-bg/minibasket.svg' },
     generica: { label: 'News', bg: '/images/news-bg/generica.svg' },
 } as const;
