@@ -83,7 +83,7 @@ collections:
                 fields:
                   - { label: Numero, name: number, widget: number, value_type: int, required: false }
                   - { label: Cognome, name: name, widget: string }
-                  - { label: Punti, name: points, widget: number, value_type: int, default: 0 }
+                  - { label: Punti, name: points, widget: number, value_type: int, default: 0, required: false }
                   - { label: In quintetto, name: starter, widget: boolean, default: false, required: false }
       - name: under17
         label: Under 17
@@ -188,7 +188,7 @@ collections:
         fields:
           - { label: Posizione, name: rank, widget: number, value_type: int }
           - { label: Squadra, name: team, widget: string }
-          - { label: Punti, name: points, widget: number, value_type: int }
+          - { label: Punti, name: points, widget: number, value_type: int, required: false }
           - { label: Giocate, name: played, widget: number, value_type: int, required: false }
           - { label: Vinte, name: won, widget: number, value_type: int, required: false }
           - { label: Perse, name: lost, widget: number, value_type: int, required: false }

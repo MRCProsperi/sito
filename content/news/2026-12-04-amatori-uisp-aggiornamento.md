@@ -1,7 +1,7 @@
 ---
 title: "Amatori UISP, tre gare giocate: una vittoria e due sconfitte"
 date: "2026-12-04"
-description: "Aggiornamento sul girone Amatori Gold: Motta Camastra 72-62, Penguinz battuti 70-63, VIOS 65-49. Virtus sesta con 2 punti."
+description: "Aggiornamento sul girone Amatori Gold: Motta Camastra 72-61, Penguinz battuti 70-63, VIOS 65-49. Virtus sesta con 2 punti."
 category: "amatori"
 featured: false
 showImage: false
@@ -15,13 +15,13 @@ Tre partite giocate e il campionato **Amatori Gold, Girone Amatoriale 2** entra 
 
 ## I risultati
 
-- **25 novembre**: Motta Camastra – Virtus Velletri **72-62**. Il debutto a Roma, all'IC Scala, va ai padroni di casa.
+- **25 novembre**: Motta Camastra – Virtus Velletri **72-61**. Il debutto a Roma, all'IC Scala, va ai padroni di casa.
 - **1 dicembre**: Virtus Velletri – CBF Sporting Monteporzio Penguinz **70-63**. Prima vittoria stagionale davanti al pubblico del Liceo Landi.
 - **3 dicembre**: VIOS Basket – Virtus Velletri **65-49**. Serata difficile a Roma, al G Sport Village.
 
 ## La classifica
 
-Dopo tre giornate la Virtus è **sesta con 2 punti** (1 vittoria, 2 sconfitte), con 181 punti fatti e 200 subiti.
+Dopo tre giornate la Virtus è **sesta con 2 punti** (1 vittoria, 2 sconfitte), con 180 punti fatti e 200 subiti.
 
 In testa **Casilino 23 Basket** e **Motta Camastra** a 4 punti, imbattute. Seguono VIOS Basket, Penguinz e Basket Velester a 2 punti, tutte con una gara in meno di noi. Chiude Vis Subiaco ancora a quota zero.
 

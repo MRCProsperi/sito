@@ -165,7 +165,7 @@ export default async function MatchPage({ params }: { params: Promise<{ slug: st
                                             <thead>
                                                 <tr className="text-xs font-bold text-gray-400 uppercase tracking-widest border-b border-gray-200">
                                                     <th className="py-2 text-left">Squadra</th>
-                                                    {quarterPairs.map((_, i) => <th key={i} className="py-2 px-2">Q{i + 1}</th>)}
+                                                    {quarterPairs.map((_, i) => <th key={i} className="py-2 px-2">{i < 4 ? `Q${i + 1}` : i === 4 ? 'OT' : `OT${i - 3}`}</th>)}
                                                     <th className="py-2 pl-3 text-virtus-blue">Tot</th>
                                                 </tr>
                                             </thead>
@@ -207,7 +207,7 @@ export default async function MatchPage({ params }: { params: Promise<{ slug: st
                                                             <span className="ml-1.5 text-xs font-semibold text-gray-400">#{p.number}</span>
                                                         )}
                                                     </td>
-                                                    <td className="py-2.5 text-right font-display font-black text-gray-800">{p.points}</td>
+                                                    <td className="py-2.5 text-right font-display font-black text-gray-800">{p.points == null ? <span className="text-xs font-bold uppercase tracking-widest text-gray-400">n.e.</span> : p.points}</td>
                                                 </tr>
                                             ))}
                                         </tbody>

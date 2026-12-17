@@ -53,8 +53,8 @@ export function getAllPages() {
 // NEW MIGRATED METHODS FOR STANDINGS AND MATCHES
 // ----------------------------------------------------------------------------
 
-// Display order of the teams on the site: DR1, U17, U16, U15, U14, then the rest
-export const TEAM_ORDER = ['dr1', 'under-17', 'under-16', 'under-15', 'under-14'];
+// Display order of the teams on the site: DR1, U17, U16, U15, U14, U13, Esordienti, Aquilotti, Scoiattoli, Amatori, then the rest
+export const TEAM_ORDER = ['dr1', 'under-17', 'under-16', 'under-15', 'under-14', 'under-13', 'esordienti', 'aquilotti-big', 'scoiattoli-big-giallo', 'amatori-uisp', 'amatoriale'];
 // Teams that share one page on the site but have their own matches, standings, PDF and ics
 export const TEAM_GROUPS: Record<string, { slug: string; label: string }[]> = {
     "under-15": [{ slug: "under-15", label: "Under 15" }, { slug: "under-16", label: "Under 16" }],
@@ -101,7 +101,7 @@ export interface MatchEvent {
     coach?: string;
     assistantCoach?: string;
     officials?: string[];
-    players?: { number?: number | string; name: string; points: number; starter?: boolean }[];
+    players?: { number?: number | string; name: string; points?: number; starter?: boolean }[];
 }
 
 function slugify(text: string) {
