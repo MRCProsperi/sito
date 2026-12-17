@@ -7,6 +7,9 @@ featured: false
 showImage: false
 hideImageDownload: true
 buttons:
+  - { label: "Tabellino Motta Camastra", link: "/partite/motta-camastra-vs-virtus-velletri-2026-11-25" }
+  - { label: "Tabellino Penguinz", link: "/partite/virtus-velletri-vs-cbf-sporting-monteporzio-penguinz-2026-12-01" }
+  - { label: "Tabellino VIOS", link: "/partite/vios-basket-vs-virtus-velletri-2026-12-03" }
   - { label: "Calendario e risultati", link: "/calendario/amatori-uisp" }
   - { label: "Pagina squadra", link: "/amatori-uisp" }
 ---

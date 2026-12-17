@@ -7,6 +7,7 @@ featured: false
 showImage: false
 hideImageDownload: true
 buttons:
+  - { label: "Tabellino completo", link: "/partite/virtus-velletri-vs-basket-velester-2026-12-15" }
   - { label: "Calendario e risultati", link: "/calendario/amatori-uisp" }
   - { label: "Pagina squadra", link: "/amatori-uisp" }
 ---
