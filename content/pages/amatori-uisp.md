@@ -80,7 +80,7 @@ roster:
     position: "Giocatore"
     year: "-"
   - number: "67"
-    name: "Inghingoli"
+    name: "Francesco Inghingoli"
     position: "Giocatore"
     year: "-"
 category: "Amatori"
