@@ -1,4 +1,12 @@
 {
-  "albums": ["2026-27/galleria-riservata"],
-  "dates": { "2026-27/galleria-riservata": "1900-01-01" }
+  "albums": [
+    "2026-27/galleria-riservata",
+    "2026-27/scoiattoli-virtus-vs-rainbow",
+    "2026-27/festa-di-natale"
+  ],
+  "dates": {
+    "2026-27/galleria-riservata": "1900-01-01",
+    "2026-27/scoiattoli-virtus-vs-rainbow": "2026-12-12",
+    "2026-27/festa-di-natale": "2026-12-16"
+  }
 }

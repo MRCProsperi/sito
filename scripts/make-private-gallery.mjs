@@ -27,13 +27,21 @@ if (bad.length) { console.error(`[private-gallery] nome album non valido (usa "s
 
 let rules = [];
 if (albums.length) {
-    const password = process.env.GALLERY_PASSWORD;
-    if (!password) { console.error("[private-gallery] manca GALLERY_PASSWORD in .env.local"); process.exit(1); }
+    // Password: GALLERY_PASSWORD_<ALBUM> (es. GALLERY_PASSWORD_SCOIATTOLI per "2026-27/scoiattoli") oppure, in mancanza, GALLERY_PASSWORD
+    const keyOf = (a) => "GALLERY_PASSWORD_" + a.split("/")[1].toUpperCase().replace(/[^A-Z0-9]/g, "_");
+    const passwords = {};
+    for (const a of albums) {
+        const pw = process.env[keyOf(a)] || process.env.GALLERY_PASSWORD;
+        if (!pw) { console.error(`[private-gallery] manca ${keyOf(a)} (o GALLERY_PASSWORD) in .env.local per l'album ${a}`); process.exit(1); }
+        passwords[a] = pw;
+    }
     const salt = "vv-gallery-v1|";
     const sha = (s) => crypto.createHash("sha256").update(s).digest("hex");
+    const hashes = albums.map((a) => `'${a}' => '${sha(salt + passwords[a])}'`).join(", ");
+    const secret = sha("secret|" + albums.map((a) => a + ":" + passwords[a]).join("|"));
     fs.mkdirSync(DIR, { recursive: true });
     fs.copyFileSync("scripts/private-gallery/gate.php", `${DIR}/gate.php`);
-    fs.writeFileSync(`${DIR}/_config.php`, `<?php\nreturn array('salt' => '${salt}', 'hash' => '${sha(salt + password)}', 'secret' => '${sha("secret|" + password)}');\n`);
+    fs.writeFileSync(`${DIR}/_config.php`, `<?php\nreturn array('salt' => '${salt}', 'albums' => array(${hashes}), 'secret' => '${secret}');\n`);
     fs.writeFileSync(`${DIR}/.htaccess`, "Options -Indexes\n");
     const pages = albums.join("|");
     rules = [

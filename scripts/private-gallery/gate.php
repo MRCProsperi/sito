@@ -17,6 +17,12 @@ function vv_path($p) {
     if (strpos($p, 'gallery/') !== 0 && strpos($p, 'galleria-privata/') !== 0) return '';
     return $p;
 }
+// "stagione/album" a cui appartiene il percorso (gallery/<stagione>/<album>/... oppure galleria-privata/<stagione>/<album>/...)
+function vv_album($p) {
+    $parts = explode('/', $p);
+    if (count($parts) < 3) return '';
+    return $parts[1] . '/' . $parts[2];
+}
 function vv_login($next, $error) {
     header('HTTP/1.1 401 Unauthorized');
     header('Content-Type: text/html; charset=utf-8');
@@ -53,15 +59,17 @@ HTML;
     exit;
 }
 
-$token = hash_hmac('sha256', 'ok', $cfg['secret']);
+function vv_token($cfg, $album) { return hash_hmac('sha256', $album, $cfg['secret']); }
+function vv_cookie($album) { return 'vv_r_' . substr(sha1($album), 0, 10); }
 
 // login form submitted
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $next = vv_path(isset($_POST['next']) ? $_POST['next'] : '');
     if ($next === '') { header('HTTP/1.1 400 Bad Request'); exit; }
+    $album = vv_album($next);
     $pw = isset($_POST['password']) ? (string)$_POST['password'] : '';
-    if (vv_eq($cfg['hash'], hash('sha256', $cfg['salt'] . $pw))) {
-        setcookie('vv_riservata', $token, time() + 60 * 60 * 24 * 30, '/', '', true, true);
+    if (isset($cfg['albums'][$album]) && vv_eq($cfg['albums'][$album], hash('sha256', $cfg['salt'] . $pw))) {
+        setcookie(vv_cookie($album), vv_token($cfg, $album), time() + 60 * 60 * 24 * 30, '/', '', true, true);
         header('Location: /' . $next);
         exit;
     }
@@ -72,7 +80,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 $p = vv_path(isset($_GET['p']) ? $_GET['p'] : '');
 if ($p === '') { header('HTTP/1.1 404 Not Found'); exit; }
 
-$authed = isset($_COOKIE['vv_riservata']) && vv_eq($token, (string)$_COOKIE['vv_riservata']);
+$album = vv_album($p);
+if (!isset($cfg['albums'][$album])) { header('HTTP/1.1 404 Not Found'); exit; }
+$cname = vv_cookie($album);
+$authed = isset($_COOKIE[$cname]) && vv_eq(vv_token($cfg, $album), (string)$_COOKIE[$cname]);
 if (!$authed) {
     if (strpos($p, 'galleria-privata/') === 0) { header('HTTP/1.1 403 Forbidden'); exit; }
     vv_login($p, false);
